@@ -1,0 +1,39 @@
+{
+  "name": "mixpanel-qb-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "NODE_ENV=development nodemon --exec ts-node src/index.ts",
+    "build": "tsc",
+    "start": "NODE_ENV=production node dist/index.js",
+    "migrate": "NODE_ENV=production knex migrate:latest",
+    "migrate:dev": "NODE_ENV=development knex migrate:latest",
+    "seed": "knex seed:run",
+    "seed:dev": "NODE_ENV=development knex seed:run",
+    "seed:prod": "NODE_ENV=production knex seed:run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "dotenv-flow": "^4.1.0",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "knex": "^3.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.2.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/helmet": "^0.0.48",
+    "@types/node": "^25.0.7",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
