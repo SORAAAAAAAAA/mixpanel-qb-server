@@ -5,10 +5,9 @@ export async function up(knex: Knex): Promise<void> {
         table.string('name', 255).notNullable();
         table.string('email', 255).notNullable();
         table.text('avatar');
-        table.timestamp('created_at');
         table.string('city', 255);
         table.string('region', 255);
-        table.string('country_code', 10);
+        table.string('country_code', 100);
         table.string('os', 50);
         table.jsonb('custom_attributes');
         table.timestamps(true, true);

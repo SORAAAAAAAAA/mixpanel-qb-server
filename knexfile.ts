@@ -1,7 +1,10 @@
 import type { Knex } from 'knex';
 import dotenv from 'dotenv-flow';
 
-dotenv.config();
+// Skip loading .env files if environment variables are already set (e.g., via Docker)
+if (!process.env.DATABASE_URL) {
+    dotenv.config();
+}
 
 const config: { [key: string]: Knex.Config } = {
     development: {
